@@ -1,0 +1,50 @@
+name: 'Base L2 Gas Optimizer'
+description: 'Monitor Base L2 gas prices, predict optimal transaction timing, and suggest gas settings for cost-efficient operations.'
+author: 'Manteclaw'
+branding:
+  icon: 'trending-down'
+  color: 'green'
+
+inputs:
+  alchemy_api_key:
+    description: 'Alchemy API key for Base mainnet RPC'
+    required: true
+  max_gas_gwei:
+    description: 'Maximum acceptable gas price in gwei'
+    required: false
+    default: '5'
+  target_gas_gwei:
+    description: 'Target gas price for transactions'
+    required: false
+    default: '1.5'
+  check_history_hours:
+    description: 'Hours of historical data to analyze'
+    required: false
+    default: '24'
+  action:
+    description: 'What to do: check, wait, or recommend'
+    required: false
+    default: 'recommend'
+  wait_timeout_minutes:
+    description: 'Max minutes to wait for target gas (if action=wait)'
+    required: false
+    default: '60'
+  discord_webhook:
+    description: 'Discord webhook for alerts'
+    required: false
+
+outputs:
+  current_gas_gwei:
+    description: 'Current base fee in gwei'
+  recommended_gas_gwei:
+    description: 'Recommended gas price'
+  optimal_time:
+    description: 'Predicted optimal time for low gas'
+  savings_percent:
+    description: 'Estimated savings vs current'
+  should_wait:
+    description: 'Whether to wait for better gas'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
